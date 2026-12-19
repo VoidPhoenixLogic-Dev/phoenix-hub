@@ -13,6 +13,12 @@ local Scripts = {
 		Url = "https://raw.githubusercontent.com/VoidPhoenixLogic-Dev/phoenix-hub/main/Admin-lua"
 	},
 
+	{
+		Name = "Run Speed",
+		Color = Color3.fromRGB(95, 145, 255),
+		Url = "https://raw.githubusercontent.com/VoidPhoenixLogic-Dev/phoenix-hub/main/Speed-lua"
+	},
+	
 	-- زوّد أي سكربت جديد بنفس الشكل هنا
 }
 
