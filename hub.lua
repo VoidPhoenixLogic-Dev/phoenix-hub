@@ -1,7 +1,17 @@
 local Players = game:GetService("Players")
 
 local Scripts = {
-	Phoenix = "https://raw.githubusercontent.com/VoidPhoenixLogic-Dev/phoenix-hub/main/phoenix.lua",
+	{
+		Name = "Run Phoenix",
+		Color = Color3.fromRGB(255, 55, 85),
+		Url = "https://raw.githubusercontent.com/VoidPhoenixLogic-Dev/phoenix-hub/main/phoenix.lua",
+	},
+	{
+		Name = "Run Map 2",
+		Color = Color3.fromRGB(55, 145, 255),
+		Url = "https://raw.githubusercontent.com/VoidPhoenixLogic-Dev/phoenix-hub/main/map2.lua",
+	},
+	-- زوّد أي سكربت جديد بنفس الشكل هنا
 }
 
 local function RunRemote(url, name)
@@ -30,24 +40,37 @@ sg.ResetOnSpawn = false
 sg.Parent = parent
 
 local frame = Instance.new("Frame")
-frame.Size = UDim2.new(0, 240, 0, 120)
-frame.Position = UDim2.new(0.5, -120, 0.5, -60)
+frame.Size = UDim2.new(0, 260, 0, 56 + (#Scripts * 52))
+frame.Position = UDim2.new(0.5, -130, 0.5, -100)
 frame.BackgroundColor3 = Color3.fromRGB(22, 24, 32)
 frame.Active = true
 frame.Draggable = true
 frame.Parent = sg
 
-local btn = Instance.new("TextButton")
-btn.Size = UDim2.new(1, -20, 0, 44)
-btn.Position = UDim2.new(0, 10, 0.5, -22)
-btn.BackgroundColor3 = Color3.fromRGB(255, 55, 85)
-btn.Text = "Run Phoenix"
-btn.TextColor3 = Color3.new(1, 1, 1)
-btn.Font = Enum.Font.GothamBold
-btn.TextSize = 14
-btn.Parent = frame
+local padding = Instance.new("UIPadding")
+padding.PaddingTop = UDim.new(0, 12)
+padding.PaddingBottom = UDim.new(0, 12)
+padding.PaddingLeft = UDim.new(0, 12)
+padding.PaddingRight = UDim.new(0, 12)
+padding.Parent = frame
 
-btn.MouseButton1Click:Connect(function()
-	RunRemote(Scripts.Phoenix, "Phoenix")
-	sg:Destroy()
-end)
+local layout = Instance.new("UIListLayout")
+layout.Padding = UDim.new(0, 8)
+layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+layout.Parent = frame
+
+for _, item in ipairs(Scripts) do
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, 0, 0, 44)
+	btn.BackgroundColor3 = item.Color or Color3.fromRGB(255, 55, 85)
+	btn.Text = item.Name
+	btn.TextColor3 = Color3.new(1, 1, 1)
+	btn.Font = Enum.Font.GothamBold
+	btn.TextSize = 14
+	btn.Parent = frame
+
+	btn.MouseButton1Click:Connect(function()
+		RunRemote(item.Url, item.Name)
+		sg:Destroy()
+	end)
+end
