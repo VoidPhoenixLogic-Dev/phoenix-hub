@@ -10,7 +10,7 @@ local Scripts = {
 	{
 		Name = "Run Admin",
 		Color = Color3.fromRGB(55, 145, 255),
-		Url = "https://raw.githubusercontent.com/VoidPhoenixLogic-Dev/phoenix-hub/main/map2.lua"
+		Url = "https://raw.githubusercontent.com/VoidPhoenixLogic-Dev/phoenix-hub/main/Admin-lua"
 	},
 
 	-- زوّد أي سكربت جديد بنفس الشكل هنا
