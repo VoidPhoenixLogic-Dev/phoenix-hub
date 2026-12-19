@@ -6,10 +6,17 @@ local Scripts = {
 		Color = Color3.fromRGB(255, 55, 85),
 		Url = "https://raw.githubusercontent.com/VoidPhoenixLogic-Dev/phoenix-hub/main/phoenix.lua",
 	},
+	
 	{
 		Name = "Run Map 2",
 		Color = Color3.fromRGB(55, 145, 255),
-		Url = "https://raw.githubusercontent.com/VoidPhoenixLogic-Dev/phoenix-hub/main/map2.lua",
+		Url = "https://raw.githubusercontent.com/VoidPhoenixLogic-Dev/phoenix-hub/main/map2.lua"
+	},
+
+	{
+		Name = "Run Map 3",
+		Color = Color3.fromRGB(60, 200, 120),
+		Url = "https://raw.githubusercontent.com/VoidPhoenixLogic-Dev/phoenix-hub/main/map3.lua",
 	},
 	-- زوّد أي سكربت جديد بنفس الشكل هنا
 }
